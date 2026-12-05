@@ -1,0 +1,9 @@
+# Julkinen staattinen sivusto Renderissä.
+staticSites:
+  - name: ristikko
+    buildCommand: "true"
+    staticPublishPath: .
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=300
