@@ -1,9 +1,7 @@
-# Julkinen staattinen sivusto Renderissä.
-staticSites:
-  - name: ristikko
+# Julkinen staattinen sivusto. Render lukee tämän tiedoston repositorion juuresta.
+services:
+  - type: web
+    name: ristikko
+    runtime: static
     buildCommand: "true"
     staticPublishPath: .
-    headers:
-      - path: /*
-        name: Cache-Control
-        value: public, max-age=300
