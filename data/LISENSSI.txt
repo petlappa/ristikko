@@ -1,0 +1,22 @@
+Sanuli.net – sanaristikoiden sanat ja vihjeet (games/fi/data/ristikko.json)
+
+Vihjeet ovat synonyymeja FinnWordNet-sanastosta:
+  FinnWordNet 2.0, Helsingin yliopisto (FIN-CLARIN)
+  https://www.kielipankki.fi/aineistot/finnwordnet/
+  Lisenssi: Creative Commons Nimeä 3.0 Ei sovitettu (CC BY 3.0)
+  https://creativecommons.org/licenses/by/3.0/deed.fi
+
+Vastaukset ovat Kotimaisten kielten keskuksen Nykysuomen sanalistan (versio 1) perusmuotoisia sanoja.
+
+Muutokset: Sanuli.net valitsi FinnWordNetin synonyymijoukoista sanapareja, joissa vastaus on yleinen perusmuotoinen sana,
+poisti huonosti sopivat parit ja koko perheen ristikkoon sopimattomat sanat sekä järjesti vihjeet selvyyden mukaan. Tiedosto ristikko.json
+jaetaan CC BY 3.0 -lisenssillä.
+
+---
+
+Sanuli.net – crossword answers and clues (games/fi/data/ristikko.json)
+
+The clues are synonyms from FinnWordNet 2.0, University of Helsinki (FIN-CLARIN), licensed under Creative Commons
+Attribution 3.0 (CC BY 3.0). Changes: Sanuli.net selected synonym pairs whose answer is a common base-form word of the
+Nykysuomen sanalista (Institute for the Languages of Finland), removed weak pairs and words unsuitable for a family
+crossword, and ordered the clues. The file ristikko.json is distributed under CC BY 3.0.

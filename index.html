@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sanaristikko</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <h1>Sanaristikko</h1>
+        <p class="tagline">Täytä sanat ruutuihin — kuten paperisessa ristikossa.</p>
+      </header>
+
+      <section class="toolbar" aria-label="Asetukset">
+        <label class="field">
+          <span class="field-label">Ristikko</span>
+          <select id="puzzle-select" aria-label="Valitse ristikko"></select>
+        </label>
+        <div class="actions">
+          <button type="button" id="btn-clear-word" class="btn btn-secondary">
+            Tyhjennä sana
+          </button>
+          <button type="button" id="btn-clear-all" class="btn btn-secondary">
+            Tyhjennä kaikki
+          </button>
+          <button type="button" id="btn-check" class="btn btn-primary">
+            Tarkista
+          </button>
+        </div>
+      </section>
+
+      <p id="check-result" class="check-result" role="status" aria-live="polite"></p>
+      <p id="active-clue" class="active-clue" aria-live="polite"></p>
+
+      <div class="main">
+        <div class="grid-wrap">
+          <div id="grid" class="grid" role="grid" aria-label="Ristikkoruudukko"></div>
+        </div>
+
+        <aside class="clues" aria-label="Vihjeet">
+          <div class="clues-block">
+            <h2>Vaakasuoraan →</h2>
+            <ol id="clues-across" class="clue-list"></ol>
+          </div>
+          <div class="clues-block">
+            <h2>Pystysuoraan ↓</h2>
+            <ol id="clues-down" class="clue-list"></ol>
+          </div>
+        </aside>
+      </div>
+
+      <section class="help">
+        <h2 class="help-title">Ohje</h2>
+        <ul>
+          <li>Napsauta ruutua ja kirjoita kirjain. Käytä Ä, Ö ja Å tarvittaessa.</li>
+          <li>Nuolinäppäimillä voit siirtyä ruudusta toiseen.</li>
+          <li>Askelluspoisto poistaa kirjaimen ja siirtyy taaksepäin.</li>
+          <li><strong>Tyhjennä sana</strong> tyhjentää valitun sanan.</li>
+          <li><strong>Tarkista</strong> laskee täysin täytetyt sanat ja kuinka moni on oikein (esim. 3 / 7).</li>
+        </ul>
+      </section>
+    </div>
+
+    <script src="puzzles.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
