@@ -2,7 +2,9 @@
 <html lang="fi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#1b5e20" />
     <title>Sanaristikko</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -49,6 +51,16 @@
             <ol id="clues-down" class="clue-list"></ol>
           </div>
         </aside>
+      </div>
+
+      <div id="screen-keys" class="screen-keys" aria-label="Näppäimistö">
+        <div class="key-row" data-keys="QWERTYUIOP"></div>
+        <div class="key-row" data-keys="ASDFGHJKLÖ"></div>
+        <div class="key-row" data-keys="ZXCVBNMÅÄ"></div>
+        <div class="key-row key-row--actions">
+          <button type="button" class="key key--wide" data-key="Backspace">Pyyhi</button>
+          <button type="button" class="key key--wide" data-key="Toggle">Suunta</button>
+        </div>
       </div>
 
       <section class="help">

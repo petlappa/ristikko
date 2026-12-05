@@ -200,7 +200,8 @@
 
         const input = document.createElement("input");
         input.type = "text";
-        input.inputMode = "text";
+        input.inputMode = window.matchMedia("(max-width: 800px)").matches ? "none" : "text";
+        input.enterKeyHint = "next";
         input.autocomplete = "off";
         input.autocapitalize = "characters";
         input.maxLength = 1;
@@ -508,6 +509,69 @@
     });
     if (puzzles[0]) loadPuzzle(puzzles[0]);
   }
+
+  function typeLetter(letter) {
+    if (!state) return;
+    const r = state.r;
+    const c = state.c;
+    if (state.cells[r][c].block) return;
+    state.cells[r][c].value = letter;
+    clearCheckResult();
+    const entry = getActiveEntry();
+    if (entry && letter) {
+      const nxt = nextCell(r, c, "forward", entry);
+      if (nxt) {
+        moveTo(nxt[0], nxt[1]);
+        return;
+      }
+    }
+    render();
+    focusCell(r, c);
+  }
+
+  function setupScreenKeys() {
+    const board = document.getElementById("screen-keys");
+    if (!board) return;
+    board.querySelectorAll(".key-row[data-keys]").forEach((row) => {
+      const letters = row.dataset.keys || "";
+      for (const ch of letters) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "key";
+        btn.textContent = ch;
+        btn.addEventListener("click", () => typeLetter(ch));
+        row.appendChild(btn);
+      }
+    });
+    board.querySelector('[data-key="Backspace"]').addEventListener("click", () => {
+      if (!state) return;
+      const r = state.r;
+      const c = state.c;
+      const entry = getActiveEntry();
+      if (state.cells[r][c].value) {
+        state.cells[r][c].value = "";
+        clearCheckResult();
+        render();
+        focusCell(r, c);
+      } else if (entry) {
+        const prev = nextCell(r, c, "back", entry);
+        if (prev) {
+          state.cells[prev[0]][prev[1]].value = "";
+          clearCheckResult();
+          moveTo(prev[0], prev[1]);
+        }
+      }
+    });
+    board.querySelector('[data-key="Toggle"]').addEventListener("click", () => {
+      if (!state) return;
+      state.direction = state.direction === "A" ? "D" : "A";
+      setDirectionFromEntries();
+      render();
+      updateActiveClue();
+    });
+  }
+
+  setupScreenKeys();
 
   els.btnCheck.addEventListener("click", checkPuzzle);
   els.btnClearWord.addEventListener("click", clearActiveWord);

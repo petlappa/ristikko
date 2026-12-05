@@ -11,7 +11,7 @@
   --block: #1a1a1a;
   --wrong: #b71c1c;
   --ok: #1b5e20;
-  --cell-size: clamp(2.75rem, 8vw, 3.75rem);
+  --cell-size: min(4.5rem, calc((100vw - 1.25rem) / 5));
   --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-cell: "Georgia", "Times New Roman", serif;
 }
@@ -22,12 +22,17 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   font-family: var(--font-ui);
   font-size: 1.125rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--text);
   background: var(--bg);
 }
@@ -35,7 +40,7 @@ body {
 .app {
   max-width: 72rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 3rem;
+  padding: 0.75rem 0.6rem calc(1.5rem + env(safe-area-inset-bottom));
 }
 
 .header h1 {
@@ -83,6 +88,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
+  width: 100%;
 }
 
 .btn {
@@ -94,6 +100,7 @@ body {
   border: 2px solid var(--border);
   cursor: pointer;
   min-height: 3rem;
+  flex: 1 1 8.5rem;
   touch-action: manipulation;
 }
 
@@ -159,7 +166,9 @@ body {
 
 .grid-wrap {
   overflow-x: auto;
-  padding: 0.25rem;
+  padding: 0.15rem;
+  display: flex;
+  justify-content: center;
 }
 
 .grid {
@@ -213,13 +222,14 @@ body {
   background: transparent;
   text-align: center;
   font-family: var(--font-cell);
-  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
+  font-size: clamp(1.25rem, 5.2vw, 1.85rem);
   font-weight: 700;
   text-transform: uppercase;
   color: var(--text);
-  padding: 0;
+  padding: 0.7rem 0 0;
   margin: 0;
-  caret-color: var(--accent);
+  caret-color: transparent;
+  border-radius: 0;
 }
 
 .cell-input:focus {
@@ -295,4 +305,75 @@ body {
 
 .help li {
   margin-bottom: 0.35rem;
+}
+
+.screen-keys {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 0.75rem -0.6rem 0;
+  padding: 0.45rem 0.35rem calc(0.45rem + env(safe-area-inset-bottom));
+  background: #ece7dc;
+  border-top: 2px solid var(--border);
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: 1px solid #8a8a8a;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  touch-action: manipulation;
+}
+
+.key--wide {
+  flex: 1 1 40%;
+  font-size: 1rem;
+  background: #e8e4da;
+}
+
+@media (max-width: 800px) {
+  .screen-keys {
+    display: block;
+  }
+
+  .tagline {
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .help {
+    display: none;
+  }
+
+  .clues {
+    padding: 0.75rem;
+  }
+
+  .clue-list li {
+    padding: 0.45rem 0.35rem;
+  }
+}
+
+@media (min-width: 801px) {
+  .app {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .btn {
+    flex: 0 0 auto;
+  }
 }
